@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>QUALITÀ & SALUTE · Remoções · Ambulâncias</title>
+    <meta name="description" content="Qualità & Salute – Remoções e ambulâncias em Campos dos Goytacazes. Atendimento 24h, equipe preparada, agilidade e respeito. Ligue agora.">
+    <meta property="og:title" content="Qualità & Salute · Remoções e Ambulâncias 24h">
+    <meta property="og:description" content="Transporte sanitário com segurança e pontualidade. (22) 99738-7598 / 99955-8898">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #1f2b3a;
+        }
+
+        :root {
+            --saude: #005f73;      /* azul sereno / confiança */
+            --saude-light: #0a7d8c;
+            --urgencia: #ca6702;    /* laranja que remete a cuidado / alerta */
+            --urgencia-soft: #fff3e0;
+            --whatsapp: #25d366;
+            --whatsapp-dark: #128C7E;
+            --cinza-fundo: #f4f7fa;
+        }
+
+        /* BOTÃO WHATSAPP FLUTUANTE */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.5);
+            z-index: 100;
+            text-decoration: none;
+            border: 3px solid white;
+            transition: transform 0.2s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+        }
+
+        .header {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--urgencia);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--saude);
+            line-height: 1.2;
+        }
+
+        .logo h1 span {
+            color: var(--urgencia);
+            font-weight: 700;
+        }
+
+        .logo p {
+            font-size: 0.85rem;
+            color: #3f4e5f;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .header-phone {
+            background: var(--saude);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--urgencia);
+        }
+
+        /* HERO – urgência e confiança */
+        .hero {
+            background: linear-gradient(115deg, #e9f2f5 0%, #fef7ed 100%);
+            padding: 2.5rem 5% 2rem;
+            text-align: center;
+            border-bottom: 1px solid #d0dee5;
+        }
+
+        .hero h2 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--saude);
+            line-height: 1.2;
+        }
+
+        .hero h2 span {
+            background: var(--urgencia);
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 2rem;
+        }
+
+        .hero-sub {
+            font-size: 1.3rem;
+            color: #1f2b3a;
+            margin: 1rem 0 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-destaque {
+            background: var(--saude);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.8rem;
+            max-width: 550px;
+            margin: 1.8rem auto;
+            box-shadow: 0 5px 0 #023047;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .hero-destaque i {
+            font-size: 2rem;
+        }
+
+        .beneficios-rapidos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem 2rem;
+            margin: 2rem 0 0.5rem;
+        }
+
+        .beneficios-rapidos span {
+            font-weight: 600;
+            background: white;
+            padding: 0.5rem 1.3rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 10px rgba(0,95,115,0.1);
+        }
+
+        .beneficios-rapidos i {
+            color: var(--urgencia);
+        }
+
+        /* SERVIÇOS */
+        .servicos {
+            padding: 2rem 5%;
+            background: white;
+        }
+
+        .servicos h3 {
+            font-size: 2rem;
+            color: var(--saude);
+            margin-bottom: 1.5rem;
+        }
+
+        .cards-servico {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .card-servico {
+            background: var(--cinza-fundo);
+            border-radius: 28px;
+            padding: 1.8rem 1rem;
+            text-align: center;
+            border: 1px solid #d3e2e7;
+        }
+
+        .card-servico i {
+            font-size: 2.8rem;
+            color: var(--saude);
+            margin-bottom: 0.7rem;
+        }
+
+        .card-servico h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--saude);
+        }
+
+        .card-servico p {
+            color: #2a404e;
+            font-weight: 500;
+        }
+
+        /* CTA ATENDIMENTO 24H */
+        .cta-24h {
+            background: var(--urgencia-soft);
+            padding: 2.5rem 5%;
+            text-align: center;
+        }
+
+        .cta-24h h3 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--saude);
+        }
+
+        .btn-whatsapp-large {
+            background: var(--whatsapp);
+            color: white;
+            font-size: 2rem;
+            padding: 1.2rem 2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin: 1.5rem 0.5rem;
+            box-shadow: 0 8px 0 var(--whatsapp-dark);
+            border: 2px solid white;
+        }
+
+        .btn-phone-large {
+            background: var(--saude);
+            color: white;
+            font-size: 1.8rem;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--urgencia);
+        }
+
+        /* DIFERENCIAIS */
+        .diferenciais {
+            padding: 3rem 5%;
+            background: white;
+        }
+
+        .grid-diferenciais {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .item-diferencial {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            background: var(--cinza-fundo);
+            padding: 1.2rem;
+            border-radius: 40px;
+        }
+
+        .item-diferencial i {
+            font-size: 2rem;
+            background: var(--saude);
+            color: white;
+            padding: 1rem;
+            border-radius: 50%;
+        }
+
+        /* SOBRE / FROTA */
+        .frota {
+            background: var(--cinza-fundo);
+            padding: 2rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .frota-texto {
+            max-width: 500px;
+        }
+
+        .frota-texto h3 {
+            font-size: 2rem;
+            color: var(--saude);
+        }
+
+        .frota-icon {
+            font-size: 8rem;
+            color: var(--saude-light);
+        }
+
+        /* LOCALIZAÇÃO E CONTATO DIRETO DA IMAGEM */
+        .contato-direto {
+            background: var(--saude);
+            color: white;
+            padding: 2.5rem 5%;
+            text-align: center;
+        }
+
+        .whatsapp-numbers {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin: 2rem 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .whatsapp-numbers a {
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.15);
+            padding: 1rem 2rem;
+            border-radius: 80px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--urgencia);
+        }
+
+        .whatsapp-numbers i {
+            font-size: 2.8rem;
+        }
+
+        .instagram-link {
+            font-size: 2rem;
+            background: radial-gradient(circle at 30% 30%, #fdf497, #fd5949, #d6249f, #285AEB);
+            padding: 0.8rem 2.2rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border: 2px solid white;
+        }
+
+        footer {
+            background: #023047;
+            color: white;
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--urgencia);
+        }
+
+        @media (max-width: 500px) {
+            .hero h2 { font-size: 2rem; }
+            .hero h2 span { font-size: 1.6rem; }
+            .hero-destaque { font-size: 1.4rem; }
+            .btn-whatsapp-large { font-size: 1.4rem; }
+            .btn-phone-large { font-size: 1.4rem; }
+            .whatsapp-numbers a { font-size: 1.4rem; padding: 0.7rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- WHATSAPP FLUTUANTE (número principal) -->
+    <a href="https://wa.me/5522997387598?text=Olá!%20Preciso%20de%20informações%20sobre%20remoção%20ou%20ambulância.%20Podem%20me%20ajudar?" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header class="header">
+        <div class="logo">
+            <h1>QUALITÀ <span>&</span> SALUTE</h1>
+            <p><i class="fas fa-map-marker-alt"></i> Campos dos Goytacazes · 24 horas</p>
+        </div>
+        <a href="tel:5522997387598" class="header-phone">
+            <i class="fas fa-phone-alt"></i> <span>(22) 99738-7598</span>
+        </a>
+    </header>
+
+    <section class="hero">
+        <h2>REMÓÇÕES · AMBULÂNCIAS <span>24h</span></h2>
+        <div class="hero-sub">Agilidade, respeito e estrutura completa em Campos</div>
+
+        <div class="hero-destaque">
+            <i class="fas fa-truck-medical"></i> LIGUE AGORA · (22) 99738-7598
+        </div>
+
+        <div class="beneficios-rapidos">
+            <span><i class="fas fa-clock"></i> Atendimento 24h</span>
+            <span><i class="fas fa-user-md"></i> Equipe treinada</span>
+            <span><i class="fas fa-truck"></i> Frota moderna</span>
+            <span><i class="fas fa-hand-holding-heart"></i> Suporte humanizado</span>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS (remóções/ambulâncias) -->
+    <section class="servicos">
+        <h3>🚑 Nossos serviços</h3>
+        <div class="cards-servico">
+            <div class="card-servico">
+                <i class="fas fa-ambulance"></i>
+                <h4>Remoção simples</h4>
+                <p>Transferências hospitalares e domiciliares</p>
+            </div>
+            <div class="card-servico">
+                <i class="fas fa-heartbeat"></i>
+                <h4>UTI móvel</h4>
+                <p>Suporte avançado com equipe especializada</p>
+            </div>
+            <div class="card-servico">
+                <i class="fas fa-wheelchair"></i>
+                <h4>Pacientes acamados</h4>
+                <p>Transporte com segurança e dignidade</p>
+            </div>
+            <div class="card-servico">
+                <i class="fas fa-calendar-check"></i>
+                <h4>Consultas / exames</h4>
+                <p>Agendamento e retorno sem atraso</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FORTE 24 HORAS -->
+    <section class="cta-24h">
+        <h3>🕓 PRECISOU? A GENTE VAI!</h3>
+        <p style="font-size: 1.3rem; margin-bottom: 1.8rem;">Ligue agora mesmo · equipe de plantão</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+            <a href="https://wa.me/5522997387598?text=Preciso%20de%20uma%20ambulância%20em%20Campos%20agora!" class="btn-whatsapp-large" target="_blank">
+                <i class="fab fa-whatsapp"></i> WHATSAPP
+            </a>
+            <a href="tel:5522997387598" class="btn-phone-large">
+                <i class="fas fa-phone-alt"></i> (22) 99738-7598
+            </a>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS (confiança) -->
+    <section class="diferenciais">
+        <h2 style="font-size: 2rem; color: var(--saude);">🛡️ Por que escolher a Qualità & Salute?</h2>
+        <div class="grid-diferenciais">
+            <div class="item-diferencial">
+                <i class="fas fa-shield-alt"></i>
+                <div><strong>Responsabilidade</strong><br>Seguro e licenciamento em dia</div>
+            </div>
+            <div class="item-diferencial">
+                <i class="fas fa-stopwatch"></i>
+                <div><strong>Agilidade</strong><br>Chegamos rápido em qualquer ponto da cidade</div>
+            </div>
+            <div class="item-diferencial">
+                <i class="fas fa-hand-holding-heart"></i>
+                <div><strong>Atendimento humanizado</strong><br>Respeito ao paciente e familiares</div>
+            </div>
+            <div class="item-diferencial">
+                <i class="fas fa-tools"></i>
+                <div><strong>Manutenção preventiva</strong><br>Veículos sempre prontos</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FROTA / ESTRUTURA -->
+    <div class="frota">
+        <div class="frota-icon">
+            <i class="fas fa-truck-medical"></i>
+        </div>
+        <div class="frota-texto">
+            <h3>Frota preparada para qualquer emergência</h3>
+            <p style="font-size: 1.2rem;">Trabalhamos com ambulâncias simples e UTI móvel, equipadas com suporte básico e avançado. Condutores treinados e técnicos em enfermagem à disposição.</p>
+        </div>
+    </div>
+
+    <!-- SEÇÃO ESPECIAL COM OS CONTATOS EXATOS DA IMAGEM -->
+    <section class="contato-direto">
+        <h2 style="font-size: 2.4rem;">📞 LIGUE JÁ · 24 HORAS</h2>
+        <div class="whatsapp-numbers">
+            <a href="tel:5522997387598"><i class="fas fa-phone-alt"></i> (22) 99738-7598</a>
+            <a href="tel:552299558898"><i class="fas fa-phone-alt"></i> (22) 99955-8898</a>
+        </div>
+        <div style="margin: 2rem 0;">
+            <a href="https://www.instagram.com/qualitaesalute" target="_blank" class="instagram-link">
+                <i class="fab fa-instagram"></i> @qualitaesalute
+            </a>
+        </div>
+        <p style="font-size: 1.2rem;">📲 Disponível também para orçamentos e dúvidas via WhatsApp e ligação.</p>
+    </section>
+
+    <!-- REGIÕES ATENDIDAS (CAMPOS) -->
+    <section style="padding: 2rem 5%; background: white;">
+        <h2 style="font-size: 2rem; color: var(--saude);">📍 Atendemos em toda Campos dos Goytacazes</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.5rem 0;">
+            <span style="background: var(--urgencia-soft); padding: 0.6rem 1.2rem; border-radius: 30px;">Centro</span>
+            <span style="background: var(--urgencia-soft); padding: 0.6rem 1.2rem; border-radius: 30px;">Pelinca</span>
+            <span style="background: var(--urgencia-soft); padding: 0.6rem 1.2rem; border-radius: 30px;">Parque Aurora</span>
+            <span style="background: var(--urgencia-soft); padding: 0.6rem 1.2rem; border-radius: 30px;">Jardim Carioca</span>
+            <span style="background: var(--urgencia-soft); padding: 0.6rem 1.2rem; border-radius: 30px;">Pecuária</span>
+            <span style="background: var(--urgencia-soft); padding: 0.6rem 1.2rem; border-radius: 30px;">Parque São Caetano</span>
+            <span style="background: var(--urgencia-soft); padding: 0.6rem 1.2rem; border-radius: 30px;">Turf Club</span>
+            <span style="background: var(--urgencia-soft); padding: 0.6rem 1.2rem; border-radius: 30px;">Parque Califórnia</span>
+            <span style="background: var(--urgencia-soft); padding: 0.6rem 1.2rem; border-radius: 30px;">Santo Amaro</span>
+            <span style="background: var(--urgencia-soft); padding: 0.6rem 1.2rem; border-radius: 30px;">Alphaville</span>
+        </div>
+        <p style="font-size: 1.1rem;"><i class="fas fa-check-circle" style="color: var(--urgencia);"></i>  Também atendemos distritos como Santo Antônio, Goitacazes, etc. Consulte-nos.</p>
+    </section>
+
+    <!-- AVALIAÇÃO RÁPIDA (prova social) -->
+    <section style="background: var(--cinza-fundo); padding: 2rem 5%;">
+        <h3 style="color: var(--saude); font-size: 2rem;">Opinião de quem usou</h3>
+        <div style="display: flex; gap: 1.5rem; overflow-x: auto; padding: 1rem 0;">
+            <div style="min-width: 260px; background: white; border-radius: 30px; padding: 1.5rem;">
+                <i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i>
+                <p style="margin: 1rem 0;">"Precisamos transferir meu pai com urgência, foram super rápidos e cuidadosos."</p>
+                <strong>— Sílvia M., Pelinca</strong>
+            </div>
+            <div style="min-width: 260px; background: white; border-radius: 30px; padding: 1.5rem;">
+                <i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i><i class="fas fa-star" style="color: gold;"></i>
+                <p style="margin: 1rem 0;">"Atendimento humanizado, equipe muito atenciosa. Recomendo!"</p>
+                <strong>— João Carlos, Centro</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRÉ-FOOTER MAIS UM CTA -->
+    <div style="background: var(--urgencia); padding: 2rem; text-align: center;">
+        <h3 style="font-size: 2.2rem; color: var(--saude);">Precisou de ambulância ou remoção?</h3>
+        <a href="https://wa.me/5522997387598" style="background: white; padding: 1.2rem 3rem; border-radius: 60px; font-size: 1.8rem; font-weight: 800; text-decoration: none; display: inline-block; margin: 1.5rem 0; border: 3px solid var(--saude); color: var(--saude);">
+            <i class="fab fa-whatsapp"></i> ACIONAR AGORA
+        </a>
+    </div>
+
+    <footer>
+        <h3>QUALITÀ & SALUTE · Remoções e Ambulâncias</h3>
+        <p>Atendimento 24 horas em Campos dos Goytacazes e região.</p>
+        <div style="display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0; flex-wrap: wrap; font-size: 1.3rem;">
+            <span><i class="fas fa-phone-alt"></i> (22) 99738-7598</span>
+            <span><i class="fas fa-phone-alt"></i> (22) 99955-8898</span>
+            <span><i class="fab fa-instagram"></i> @qualitaesalute</span>
+        </div>
+        <p style="margin-top: 2rem;">© 2025 Qualità & Salute · Profissionais dedicados à vida</p>
+    </footer>
+</body>
+</html>
